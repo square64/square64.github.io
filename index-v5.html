@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Square 64 | Digital Marketing Agency</title>
+  <meta name="description" content="A strategy-driven digital marketing agency based in Aswan, Egypt, helping brands create meaningful impact through creative marketing and calculated moves." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Jost:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --plum: #5A1A2B;
+      --deep-plum: #3A0F1B;
+      --orange: #E95030;
+      --coral: #FF6A4A;
+      --cream: #F1EAE0;
+      --sand: #E2D5C3;
+      --rose: #D3B3B6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'IBM Plex Sans Arabic', 'Jost', sans-serif;
+      background: var(--plum);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    body { overflow-x: hidden; line-height: 1.7; }
+
+    .font-en { font-family: 'Jost', sans-serif; direction: ltr; unicode-bidi: embed; }
+    .font-num { font-family: 'Space Grotesk', sans-serif; direction: ltr; unicode-bidi: embed; }
+    .ltr { direction: ltr; unicode-bidi: isolate; }
+
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 4px; width: 0%;
+      background: linear-gradient(90deg, var(--orange), var(--coral));
+      z-index: 1000; transition: width 0.1s linear;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      background: rgba(58, 15, 27, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(241, 234, 224, 0.1);
+      padding: 14px 5%; display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--cream); direction: ltr;
+    }
+
+    .brand-logo span {
+      font-family: 'Jost', sans-serif; font-weight: 600;
+      letter-spacing: 0.12em; font-size: 1.15rem;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 26px; list-style: none; direction: ltr;
+    }
+
+    .nav-links a {
+      color: var(--cream); text-decoration: none; font-family: 'Jost', sans-serif;
+      font-size: 0.95rem; font-weight: 500; transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--coral); }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    .btn-sound {
+      background: rgba(241, 234, 224, 0.1); border: 1px solid rgba(241, 234, 224, 0.25);
+      color: var(--cream); width: 38px; height: 38px; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: background 0.25s;
+    }
+
+    .btn-sound:hover { background: rgba(233, 80, 48, 0.25); border-color: var(--orange); }
+
+    .btn-primary {
+      background: var(--orange); color: #fff; border: none; padding: 11px 24px;
+      border-radius: 6px; font-family: 'IBM Plex Sans Arabic', 'Jost', sans-serif;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--coral); transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(233, 80, 48, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent; color: var(--cream); border: 1.5px solid var(--cream);
+      padding: 11px 24px; border-radius: 6px; font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;
+    }
+
+    .btn-outline:hover { background: var(--cream); color: var(--plum); }
+
+    .hamburger {
+      display: none; background: none; border: none; color: var(--cream); font-size: 1.6rem; cursor: pointer;
+    }
+
+    section { padding: 96px 6%; position: relative; }
+    .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+    .bg-plum { background: var(--plum); color: var(--cream); }
+    .bg-deep { background: var(--deep-plum); color: var(--cream); }
+    .bg-cream { background: var(--cream); color: var(--plum); }
+
+    #home { min-height: 100vh; display: flex; align-items: center; padding-top: 120px; overflow: hidden; }
+
+    .chess-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(45deg, rgba(241, 234, 224, 0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(241, 234, 224, 0.04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(241, 234, 224, 0.04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(241, 234, 224, 0.04) 75%);
+      background-size: 80px 80px; background-position: 0 0, 0 40px, 40px -40px, -40px 0px;
+      pointer-events: none;
+    }
+
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(241, 234, 224, 0.25); padding: 6px 16px; border-radius: 99px;
+      font-family: 'Jost', sans-serif; font-size: 0.85rem; letter-spacing: 0.14em;
+      text-transform: uppercase; margin-bottom: 24px; direction: ltr;
+    }
+
+    .dot-orange { width: 9px; height: 9px; background: var(--orange); display: inline-block; }
+
+    .hero-title {
+      font-family: 'Jost', sans-serif; font-size: clamp(2.4rem, 5vw, 4.1rem);
+      line-height: 1.12; font-weight: 700; direction: ltr; text-align: left; margin-bottom: 28px;
+    }
+
+    .hero-title .highlight { color: var(--coral); }
+
+    .hero-visual { display: flex; justify-content: center; align-items: center; position: relative; }
+
+    .chess-board-card {
+      width: 320px; height: 320px; display: grid; grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr); border: 2px solid rgba(241, 234, 224, 0.2);
+      position: relative; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .chess-sq { transition: background 0.35s ease; }
+    .chess-sq.light { background: rgba(241, 234, 224, 0.08); }
+    .chess-sq.dark { background: rgba(58, 15, 27, 0.55); }
+    .chess-sq.active { background: var(--orange); }
+
+    .hero-knight {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 9rem; color: var(--cream); text-shadow: 0 20px 35px rgba(0,0,0,0.45);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
+    }
+
+    .scroll-cue {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      font-family: 'Jost', sans-serif; font-size: 0.78rem; letter-spacing: 0.2em;
+      text-transform: uppercase; opacity: 0.75; animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 8px); }
+    }
+
+    .hook-lines { max-width: 900px; margin: 0 auto; text-align: center; }
+    .hook-big { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.4; margin-bottom: 20px; }
+    .hook-orange { font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 700; color: var(--orange); margin: 24px 0; display: inline-block; }
+    .hook-sub { font-size: clamp(1.15rem, 2.2vw, 1.55rem); color: var(--plum); margin-bottom: 18px; font-weight: 500; }
+    .hook-en { font-family: 'Jost', sans-serif; font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 700; color: var(--deep-plum); margin: 28px 0 32px; direction: ltr; }
+
+    .section-tag {
+      display: inline-block; color: var(--coral); font-family: 'Jost', sans-serif;
+      font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 0.85rem; margin-bottom: 12px; direction: ltr;
+    }
+
+    .section-title { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 700; line-height: 1.3; margin-bottom: 20px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: start; margin-top: 28px; }
+    .about-text p { font-size: 1.15rem; margin-bottom: 18px; color: rgba(241, 234, 224, 0.92); }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0; }
+    .stat-box { background: rgba(241, 234, 224, 0.06); border: 1px solid rgba(241, 234, 224, 0.16); padding: 18px; border-radius: 8px; text-align: center; }
+    .stat-box strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; color: var(--coral); direction: ltr; }
+    .industries-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .industry-card {
+      background: rgba(241, 234, 224, 0.06); border: 1px solid rgba(241, 234, 224, 0.14);
+      padding: 18px 20px; border-radius: 8px; display: flex; align-items: center; gap: 12px;
+      font-weight: 600; transition: border-color 0.25s, transform 0.25s;
+    }
+    .industry-card:hover { border-color: var(--orange); transform: translateY(-3px); }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 40px; }
+    .service-card {
+      background: #fff; color: var(--plum); border: 1.5px solid var(--sand);
+      padding: 30px; border-radius: 10px; position: relative;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .service-card::before { content: ""; position: absolute; top: 0; right: 0; width: 14px; height: 14px; background: var(--orange); }
+    .service-card:hover { transform: translateY(-6px); border-color: var(--orange); box-shadow: 0 18px 36px rgba(90, 26, 43, 0.12); }
+    .service-num { font-family: 'Space Grotesk', sans-serif; color: var(--orange); font-weight: 700; font-size: 0.9rem; direction: ltr; display: inline-block; margin-bottom: 10px; }
+    .service-card h3 { font-family: 'Jost', sans-serif; font-size: 1.35rem; font-weight: 700; margin-bottom: 12px; direction: ltr; text-align: right; }
+    .service-card p { font-size: 1.02rem; line-height: 1.75; color: #4b2430; }
+
+    .case-box {
+      background: rgba(58, 15, 27, 0.65); border: 1px solid rgba(241, 234, 224, 0.16);
+      border-radius: 12px; padding: 36px; margin-top: 36px;
+    }
+    .case-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; border-bottom: 1px solid rgba(241, 234, 224, 0.14); padding-bottom: 20px; margin-bottom: 28px;
+    }
+    .case-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 32px; }
+    .csr-card { background: rgba(241, 234, 224, 0.05); padding: 20px; border-radius: 8px; border-right: 3px solid var(--orange); }
+    .csr-card h4 { font-family: 'Jost', sans-serif; color: var(--coral); font-size: 1.05rem; margin-bottom: 8px; direction: ltr; text-align: right; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .metric-card { background: var(--cream); color: var(--plum); padding: 22px; border-radius: 10px; text-align: center; }
+    .metric-card .label { font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.92rem; margin-bottom: 10px; direction: ltr; }
+    .metric-card .compare { display: flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; direction: ltr; }
+    .metric-card .before { color: #7a545f; text-decoration: line-through; font-size: 1.05rem; }
+    .metric-card .after { color: var(--orange); font-size: 1.55rem; font-weight: 700; }
+    .comments-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .comment-col { background: rgba(241, 234, 224, 0.06); padding: 20px; border-radius: 10px; border: 1px solid rgba(241, 234, 224, 0.14); }
+    .comment-col h5 { font-family: 'Jost', sans-serif; margin-bottom: 14px; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; direction: ltr; }
+    .comment-pill { background: rgba(241, 234, 224, 0.12); padding: 10px 14px; border-radius: 8px; margin-bottom: 10px; font-size: 0.98rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 24px; }
+    .insight-card { background: rgba(241, 234, 224, 0.07); border: 1px solid rgba(241, 234, 224, 0.16); padding: 22px; border-radius: 10px; text-align: center; }
+    .insight-card .big { font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight: 700; color: var(--coral); direction: ltr; }
+
+    footer { background: #270912; padding: 56px 6% 32px; border-top: 1px solid rgba(241, 234, 224, 0.1); text-align: center; }
+    .social-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 28px 0; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 8px;
+      background: rgba(241, 234, 224, 0.08); border: 1px solid rgba(241, 234, 224, 0.2);
+      color: var(--cream); text-decoration: none; font-family: 'Jost', sans-serif; font-weight: 500; transition: all 0.2s;
+    }
+    .social-btn:hover { background: var(--orange); border-color: var(--orange); transform: translateY(-2px); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 4, 10, 0.8); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; z-index: 1200; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--deep-plum); border: 1.5px solid var(--orange); border-radius: 14px;
+      max-width: 440px; width: 100%; padding: 32px; text-align: center; position: relative;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+    }
+    .modal-close { position: absolute; top: 14px; left: 16px; background: none; border: none; color: var(--cream); font-size: 1.5rem; cursor: pointer; }
+    .wa-option {
+      display: flex; align-items: center; justify-content: space-between; background: #25D366; color: #0b2e13;
+      text-decoration: none; padding: 14px 20px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.15rem; margin-top: 14px; direction: ltr; transition: transform 0.2s, filter 0.2s;
+    }
+    .wa-option:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+    .wa-float {
+      position: fixed; bottom: 24px; left: 24px; background: #25D366; color: #0b2e13;
+      border: none; width: 58px; height: 58px; border-radius: 50%;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35); cursor: pointer; z-index: 850; font-size: 1.6rem;
+      display: flex; align-items: center; justify-content: center; transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.08); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-title { text-align: center; }
+      .hero-actions { justify-content: center; }
+      .nav-links {
+        display: none; position: absolute; top: 66px; left: 0; right: 0;
+        background: var(--deep-plum); flex-direction: column; padding: 20px;
+        border-bottom: 1px solid rgba(241,234,224,0.12);
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: block; }
+      .stats-row { grid-template-columns: 1fr; }
+    }
+  
+    /* ===== page-wide chess motion ===== */
+    #chessLayer { position: absolute; top: 0; left: 0; width: 100%; height: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+    #movePath { position: absolute; top: 0; left: 0; pointer-events: none; opacity: .55; }
+    #movePath path { fill: none; stroke-linecap: round; }
+    #movePath path.trail { stroke: rgba(241, 234, 224, .16); stroke-width: 2; stroke-dasharray: 5 11; }
+    #movePath path.run { stroke: rgba(233, 80, 48, .55); stroke-width: 2; }
+    #pageKnight { position: absolute; top: 0; left: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+      font-size: 30px; line-height: 1; color: var(--cream); will-change: transform;
+      text-shadow: 0 0 16px rgba(233, 80, 48, .55), 0 2px 10px rgba(0, 0, 0, .35); }
+    .sq-node { position: absolute; width: 30px; height: 30px; border: 1px solid rgba(233, 80, 48, .26); background: rgba(233, 80, 48, .05);
+      border-radius: 2px; opacity: .5; transition: opacity .45s ease, background .45s ease, box-shadow .45s ease, scale .45s ease; }
+    .sq-node.lit { opacity: 1; background: rgba(233, 80, 48, .5); box-shadow: 0 0 24px rgba(233, 80, 48, .5); scale: 1.1; }
+    .sec-chess { position: absolute; top: 16px; right: 16px; display: grid; grid-template-columns: repeat(2, 13px);
+      grid-template-rows: repeat(2, 13px); gap: 5px; pointer-events: none; opacity: 0; transition: opacity .5s ease; z-index: 2; }
+    .sec-chess i { display: block; background: rgba(233, 80, 48, .5); border-radius: 1px;
+      transform: scale(.15) rotate(-40deg); transition: transform .7s cubic-bezier(.2, .9, .2, 1); }
+    .sec-chess i:nth-child(2) { background: rgba(241, 234, 224, .35); }
+    .sec-chess i:nth-child(3) { background: rgba(241, 234, 224, .35); }
+    .chess-on section.in .sec-chess { opacity: .9; }
+    .chess-on section.in .sec-chess i { transform: none; }
+    .chess-on section.in .sec-chess i:nth-child(2) { transition-delay: .07s; }
+    .chess-on section.in .sec-chess i:nth-child(3) { transition-delay: .14s; }
+    .chess-on section.in .sec-chess i:nth-child(4) { transition-delay: .21s; }
+    .chess-on [data-rise] { opacity: 0; translate: 0 30px; scale: .985;
+      transition: opacity .7s cubic-bezier(.2, .8, .2, 1), translate .85s cubic-bezier(.2, .85, .2, 1), scale .85s cubic-bezier(.2, .85, .2, 1); }
+    .chess-on section.in [data-rise] { opacity: 1; translate: 0 0; scale: 1; }
+    @keyframes sq64BoardDrift {
+      from { background-position: 0 0, 0 40px, 40px -40px, -40px 0px; }
+      to   { background-position: 80px 80px, 80px 120px, 120px 40px, 40px 80px; }
+    }
+    .chess-on .chess-grid-bg { animation: sq64BoardDrift 26s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .chess-grid-bg { animation: none !important; } }
+    @media (max-width: 640px) {
+      #movePath { display: none; }
+      #pageKnight { font-size: 24px; width: 32px; height: 32px; }
+      .sq-node { width: 20px; height: 20px; }
+      .sec-chess { top: 10px; right: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #chessLayer, .sec-chess { display: none !important; }
+      .chess-on [data-rise] { opacity: 1 !important; translate: 0 0 !important; scale: 1 !important; transition: none !important; }
+    }
+</style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <nav>
+    <a href="#home" class="brand-logo" onclick="playClick()">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-label="Square 64 Logo">
+        <polygon points="4,12 12,4 12,12" fill="#F1EAE0"/>
+        <rect x="14" y="4" width="8" height="8" fill="#F1EAE0"/>
+        <rect x="26" y="1" width="9" height="9" fill="#E95030"/>
+        <rect x="4" y="14" width="8" height="8" fill="#F1EAE0"/>
+        <rect x="14" y="24" width="8" height="8" fill="#F1EAE0"/>
+        <rect x="24" y="24" width="8" height="8" fill="#F1EAE0"/>
+        <rect x="4" y="32" width="8" height="8" fill="#F1EAE0"/>
+        <polygon points="24,32 32,32 24,40" fill="#F1EAE0"/>
+      </svg>
+      <span>SQUARE 64</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="playClick(); closeMenu()">Home</a></li>
+      <li><a href="#about" onclick="playClick(); closeMenu()">About Us</a></li>
+      <li><a href="#services" onclick="playClick(); closeMenu()">Services</a></li>
+      <li><a href="#cases" onclick="playClick(); closeMenu()">Case Studies</a></li>
+      <li><a href="#contact" onclick="playClick(); closeMenu()">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-sound" id="soundToggle" title="Toggle chess sound" onclick="toggleSound()">🔊</button>
+      <button class="btn-primary font-en" onclick="playClick(); openWaModal()">Let's Talk</button>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <section id="home" class="bg-plum">
+    <div class="chess-grid-bg"></div>
+    <div class="container hero-grid">
+      <div style="text-align:left; direction:ltr;">
+        <div class="hero-badge"><span class="dot-orange"></span> MARKETING AGENCY • ASWAN, EGYPT</div>
+        <h1 class="hero-title">
+          We Don't Just Play the Game.<br />
+          We Understand <span class="highlight">What Moves It.</span>
+        </h1>
+        <div class="hero-actions" style="display:flex; gap:14px; flex-wrap:wrap;">
+          <button class="btn-primary font-en" onclick="playClick(); openWaModal()">Let's Start Your Success Story</button>
+          <a href="#cases" class="btn-outline font-en" onclick="playClick()">View Case Studies</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="chess-board-card" id="chessBoard">
+          <div class="chess-sq light"></div><div class="chess-sq dark"></div><div class="chess-sq light"></div><div class="chess-sq dark active"></div>
+          <div class="chess-sq dark"></div><div class="chess-sq light"></div><div class="chess-sq dark"></div><div class="chess-sq light"></div>
+          <div class="chess-sq light"></div><div class="chess-sq dark"></div><div class="chess-sq light"></div><div class="chess-sq dark"></div>
+          <div class="chess-sq dark"></div><div class="chess-sq light"></div><div class="chess-sq dark"></div><div class="chess-sq light"></div>
+          <div class="hero-knight" id="heroKnight">♞</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue font-en">Every Scroll Is a Move ↓</div>
+  </section>
+
+  <section class="bg-cream">
+    <div class="container hook-lines">
+      <p class="hook-big">بمجرد دخولك هنا، إحنا خدنا منك حاجة مش هتعرف ترجعها.</p>
+      <div class="hook-orange">وقتك وانتباهك.</div>
+      <p class="hook-sub">والأهم إننا خليناك تكمل قراية لحد هنا.</p>
+      <p class="hook-sub">تخيل بقى ممكن نعمل إيه للبراند بتاعك باستراتيجية كاملة.</p>
+      <p class="hook-sub">فاضل خطوة واحدة بس وناخد رقمك، ووقتها هنبقى شركاء في قصة نجاح جديدة للبراند بتاعك.</p>
+      <div class="hook-en">Make Your Next Move With <span style="color:var(--orange)">Square 64.</span></div>
+      <button class="btn-primary" onclick="playClick(); openWaModal()">الخطوة الجاية عليك</button>
+    </div>
+  </section>
+
+  <section id="about" class="bg-deep">
+    <div class="container">
+      <span class="section-tag">WHO WE ARE</span>
+      <h2 class="section-title" style="color:var(--coral);">خلينا دلوقتي نعرفك إحنا مين؟</h2>
+      <h3 style="font-size:clamp(1.5rem, 3vw, 2.3rem); margin-bottom:20px;">وعلشان الظهور سهل، لكن إنك تسيب أثر دي لعبة تانية.</h3>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>إحنا <span class="ltr font-en" style="font-weight:700; color:var(--coral)">Square 64</span>، تيم من أسوان فاهم قواعد اللعبة، بخبرات عملية ومختلفة في الماركتنج بتتراوح من 4 لـ7 سنين.</p>
+          <p>اشتغلنا في السوق المصري والسعودي، وشاركنا في نجاح براندات في مجالات مختلفة، من المجال الطبي والمطاعم والـ <span class="ltr font-en">Skincare</span>، للخدمات والتعليم، وكمان المحاسبة.</p>
+          <p>فاهمين كويس اختلاف كل سوق وطبيعة كل بيزنس، وبنتحرك باستراتيجية واضحة، كل خطوة فيها محسوبة.</p>
+          <p>هدفنا نسيب أثر حقيقي، نحقق أهدافك، ونحول طموحات البراند لنتايج ملموسة. خلينا نبدأ سوا قصة نجاح جديدة للبراند بتاعك، نكتب تفاصيلها باستراتيجية مدروسة، ونخلي حكايتها قصة نجاح يتعلم منها منافسينك.</p>
+
+          <div class="stats-row">
+            <div class="stat-box"><strong>4–7 Yrs</strong>خبرة أعضاء الفريق</div>
+            <div class="stat-box"><strong>Aswan</strong>مقرنا الرئيسي — مصر</div>
+            <div class="stat-box"><strong>EG & KSA</strong>السوق المصري والسعودي</div>
+          </div>
+          <p style="font-size:0.9rem; opacity:0.78;">* ملاحظة: الأرقام والنتائج المعروضة تعكس الخبرة العملية السابقة لأعضاء فريق Square 64 مع عملاء ومشاريع مختلفة.</p>
+          <div style="margin-top:24px;">
+            <button class="btn-primary font-en" onclick="playClick(); openWaModal()">Let's Talk</button>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-en" style="text-align:right; color:var(--sand); margin-bottom:16px;">Industries We Worked With</h4>
+          <div class="industries-grid">
+            <div class="industry-card">🏥 <span>المجال الطبي<br/><small class="font-en" style="opacity:.75">Healthcare</small></span></div>
+            <div class="industry-card">🍽️ <span>المطاعم<br/><small class="font-en" style="opacity:.75">Restaurants</small></span></div>
+            <div class="industry-card">✨ <span>Skincare<br/><small class="font-en" style="opacity:.75">Beauty & Care</small></span></div>
+            <div class="industry-card">💼 <span>الخدمات<br/><small class="font-en" style="opacity:.75">Services</small></span></div>
+            <div class="industry-card">🎓 <span>التعليم<br/><small class="font-en" style="opacity:.75">Education</small></span></div>
+            <div class="industry-card">📊 <span>المحاسبة<br/><small class="font-en" style="opacity:.75">Accounting</small></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="bg-cream">
+    <div class="container">
+      <span class="section-tag" style="color:var(--orange)">OUR SERVICES</span>
+      <h2 class="section-title"><span class="font-en">Our Services</span> | بنعمل إيه؟</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-num">01</span>
+          <h3>Marketing Strategy & Planning</h3>
+          <p>قبل ما نعمل أي حاجة، لازم نعرف إحنا رايحين فين. بندرس السوق والمنافسين ونحدد هنكلم مين، وإزاي، وإمتى، وليه.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">02</span>
+          <h3>Social Media Management</h3>
+          <p>مش مجرد بوستات بتنزل في مواعيدها. بنخلي للبراند بتاعك شخصية وصوت، وسبب يخلي الناس تتابعه وتتفاعل معاه.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">03</span>
+          <h3>Content Creation & Copywriting</h3>
+          <p>وسط كل الكلام اللي الناس بتشوفه كل يوم، بنختار الكلام اللي يخليهم يقفوا، يكملوا قراية، وياخدوا خطوة.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">04</span>
+          <h3>Graphic Design</h3>
+          <p>التصميم الحلو يلفت النظر، لكن التصميم الصح هو اللي يوصل رسالة من غير ما يحتاج يشرح نفسه، وده اللي بنشتغل عليه.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">05</span>
+          <h3>Branding & Visual Identity</h3>
+          <p>البراند مش لوجو وشوية ألوان بس، بنبني له شخصية تخلي الناس تعرفه حتى قبل ما تشوف اسمه.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">06</span>
+          <h3>Media Buying & Performance Marketing</h3>
+          <p>مش المهم تصرف كام، المهم كل جنيه بيعمل إيه. بنختبر ونحلل ونطور حملاتك عشان ميزانيتك تخدم أهدافك.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">07</span>
+          <h3>Video Editing & Reels Production</h3>
+          <p>عندنا ثواني قليلة نقنع جمهورك إنه ميعملش Scroll. بنشتغل على كل ثانية عشان يكون عنده سبب يكمل الفيديو للآخر.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="bg-plum">
+    <div class="container">
+      <span class="section-tag">CASE STUDIES</span>
+      <h2 class="section-title font-en" style="text-align:right;">Our Team's Success Stories</h2>
+      <p style="font-size:1.25rem; color:var(--coral); font-family:'Jost',sans-serif; direction:ltr; text-align:right;">Less Talk. More Results.</p>
+
+      <div class="case-box">
+        <div class="case-header">
+          <div>
+            <span class="service-num">CASE STUDY 01</span>
+            <h3 style="font-size:1.6rem;">Restaurant in Aswan, Egypt</h3>
+          </div>
+          <span style="background:var(--orange); padding:6px 14px; border-radius:99px; font-size:0.85rem; font-weight:600;">في أقل من شهر</span>
+        </div>
+
+        <div class="case-grid-3">
+          <div class="csr-card">
+            <h4>Challenge</h4>
+            <p>مطعم كبير بس للأسف بيقدم عروض كتير ودا خلى جزء كبير من الناس يطلب بس وقت العروض.</p>
+          </div>
+          <div class="csr-card">
+            <h4>Strategy</h4>
+            <p>اشتغلنا ع الأصناف بشكل أكبر، اتكلمنا عن الكواليتي، الأسعار، إيه المميز في كل صنف عندنا، ودا طبعاً من خلال خطة واستراتيجي واضحة.</p>
+          </div>
+          <div class="csr-card">
+            <h4>Results</h4>
+            <p>التفاعل زاد بشكل ملحوظ والطلب زاد بدون عروض ووصلنا لجمهور أكبر، وبدل ما كانت الكومنتات عبارة عن أسئلة عن العروض بقت أسئلة عن السعر والمنيو وكل دا في أقل من شهر.</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="label">Views</div>
+            <div class="compare"><span class="before">112.1K</span> → <span class="after">473.8K</span></div>
+            <small class="font-num" style="color:#1b7a43; font-weight:700;">+322%</small>
+          </div>
+          <div class="metric-card">
+            <div class="label">Content Interactions</div>
+            <div class="compare"><span class="before">2.9K</span> → <span class="after">5.4K</span></div>
+            <small class="font-num" style="color:#1b7a43; font-weight:700;">+88.4%</small>
+          </div>
+          <div class="metric-card">
+            <div class="label">Messaging Contacts</div>
+            <div class="compare"><span class="before">7</span> → <span class="after">557</span></div>
+            <small class="font-num" style="color:#1b7a43; font-weight:700;">+7.9K%</small>
+          </div>
+          <div class="metric-card">
+            <div class="label">Follows</div>
+            <div class="compare"><span class="before">198</span> → <span class="after">415</span></div>
+            <small class="font-num" style="color:#1b7a43; font-weight:700;">+110%</small>
+          </div>
+        </div>
+
+        <div class="comments-compare">
+          <div class="comment-col">
+            <h5 style="color:var(--rose);">Before — أسئلة عن العروض</h5>
+            <div class="comment-pill">"لحد امتى العرض؟"</div>
+            <div class="comment-pill">"متاح لامتى العرض وفين المكان؟"</div>
+            <div class="comment-pill">"عندك عروض ايه؟"</div>
+          </div>
+          <div class="comment-col" style="border-color:var(--orange);">
+            <h5 style="color:var(--coral);">After — أسئلة عن المنيو والأسعار</h5>
+            <div class="comment-pill">"المنيو"</div>
+            <div class="comment-pill">"سعره كام؟"</div>
+            <div class="comment-pill">"بكام؟"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-box">
+        <div class="case-header">
+          <div>
+            <span class="service-num">CASE STUDY 02</span>
+            <h3 style="font-size:1.6rem;">Skincare Products Store — Cairo, Egypt</h3>
+          </div>
+        </div>
+
+        <div class="case-grid-3">
+          <div class="csr-card">
+            <h4>Challenge</h4>
+            <p>البراند مفيش أي تفاعل عليه وكمان المبيعات قليلة.</p>
+          </div>
+          <div class="csr-card">
+            <h4>Strategy</h4>
+            <p>بدأنا الاستراتيجي بأكثر من كامبين، واستهدفنا أكتر من بيرسونا، العروسة اللي بتجهز لفرحها، البنت اللي بتهتم بنضافتها ونفسها، وأخيراً الأم اللي معندهاش وقت، ودا عن طريق التنويع في المحتوى اللي بيتقدم بناءً على كل مرحلة.</p>
+          </div>
+          <div class="csr-card">
+            <h4>Results</h4>
+            <p>قدرنا نوصل للتلاتة وحققنا تفاعل ونجاح ملحوظ.</p>
+          </div>
+        </div>
+
+        <div class="case-grid-3" style="margin-bottom:0;">
+          <div class="industry-card" style="justify-content:center; text-align:center; flex-direction:column;">
+            <span style="font-size:1.8rem;">👰</span>
+            <strong>العروسة اللي بتجهز لفرحها</strong>
+          </div>
+          <div class="industry-card" style="justify-content:center; text-align:center; flex-direction:column;">
+            <span style="font-size:1.8rem;">🌸</span>
+            <strong>البنت اللي بتهتم بنضافتها ونفسها</strong>
+          </div>
+          <div class="industry-card" style="justify-content:center; text-align:center; flex-direction:column;">
+            <span style="font-size:1.8rem;">👩‍👧</span>
+            <strong>الأم اللي معندهاش وقت</strong>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:52px;">
+        <h3 class="font-en" style="font-size:1.9rem; text-align:right; color:var(--cream);">More Moves. <span style="color:var(--coral);">More Impact.</span></h3>
+        <div class="gallery-grid">
+          <div class="insight-card">
+            <div class="big">71,691</div>
+            <div>المشاهدات</div>
+            <small class="font-num" style="opacity:.8">9,160 التفاعل • 155 المتابعات</small>
+          </div>
+          <div class="insight-card">
+            <div class="big">177,964</div>
+            <div>المشاهدات</div>
+            <small class="font-num" style="opacity:.8">4,588 التفاعل • 54 المتابعات</small>
+          </div>
+          <div class="insight-card">
+            <div class="big">145,713</div>
+            <div>المشاهدات</div>
+            <small class="font-num" style="opacity:.8">6,110 التفاعل • 75 المتابعات</small>
+          </div>
+          <div class="insight-card">
+            <div class="big">285,161</div>
+            <div>المشاهدات</div>
+            <small class="font-num" style="opacity:.8">18,798 التفاعل • 311 المتابعات</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="bg-deep" style="text-align:center;">
+    <div class="container" style="max-width:780px;">
+      <div style="font-size:3.5rem; margin-bottom:12px;">♚</div>
+      <h2 class="font-en" style="font-size:clamp(2rem, 4.5vw, 3.3rem); margin-bottom:18px;">
+        Your Brand. <span style="color:var(--coral)">Our Next Success Story.</span>
+      </h2>
+      <p style="font-size:1.3rem; margin-bottom:18px;">شوفت نتائج شغلنا؟ خلّينا نشتغل سوا على إن قصة النجاح الجاية تكون بتاعتك.</p>
+      <p class="font-en" style="font-weight:600; font-size:1.2rem; color:var(--sand); margin-bottom:30px;">Make Your Next Move With Square 64.</p>
+
+      <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:14px;">
+        <a class="btn-primary font-en" target="_blank" rel="noopener noreferrer" onclick="playClick()"
+           href="https://wa.me/201116670602?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Square%2064%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85%20%D9%88%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%B3%D8%A7%D8%B9%D8%AF%D9%88%D9%86%D9%8A%20%D9%81%D9%8A%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%A8%D8%AA%D8%A7%D8%B9%D9%8A.">
+          WhatsApp: 01116670602
+        </a>
+        <a class="btn-outline font-en" target="_blank" rel="noopener noreferrer" onclick="playClick()"
+           href="https://wa.me/201019641967?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Square%2064%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85%20%D9%88%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%B3%D8%A7%D8%B9%D8%AF%D9%88%D9%86%D9%8A%20%D9%81%D9%8A%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%A8%D8%AA%D8%A7%D8%B9%D9%8A.">
+          WhatsApp: 01019641967
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="display:flex; justify-content:center; margin-bottom:12px;">
+      <a href="#home" class="brand-logo" onclick="playClick()">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+          <polygon points="4,12 12,4 12,12" fill="#F1EAE0"/>
+          <rect x="14" y="4" width="8" height="8" fill="#F1EAE0"/>
+          <rect x="26" y="1" width="9" height="9" fill="#E95030"/>
+          <rect x="4" y="14" width="8" height="8" fill="#F1EAE0"/>
+          <rect x="14" y="24" width="8" height="8" fill="#F1EAE0"/>
+          <rect x="24" y="24" width="8" height="8" fill="#F1EAE0"/>
+          <rect x="4" y="32" width="8" height="8" fill="#F1EAE0"/>
+          <polygon points="24,32 32,32 24,40" fill="#F1EAE0"/>
+        </svg>
+        <span>SQUARE 64</span>
+      </a>
+    </div>
+    <p class="font-en" style="opacity:.8;">We Don't Just Play the Game. We Understand What Moves It.</p>
+
+    <div class="social-row">
+      <a class="social-btn" href="https://www.facebook.com/share/1HAvuAVDEj/" target="_blank" rel="noopener noreferrer" onclick="playClick()">Facebook</a>
+      <a class="social-btn" href="https://www.instagram.com/square64_agency" target="_blank" rel="noopener noreferrer" onclick="playClick()">Instagram</a>
+      <a class="social-btn" href="mailto:square64agency@gmail.com" onclick="playClick()">Email</a>
+      <a class="social-btn" href="https://wa.me/201116670602?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Square%2064%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85%20%D9%88%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%B3%D8%A7%D8%B9%D8%AF%D9%88%D9%86%D9%8A%20%D9%81%D9%8A%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%A8%D8%AA%D8%A7%D8%B9%D9%8A." target="_blank" rel="noopener noreferrer" onclick="playClick()">WhatsApp 01</a>
+      <a class="social-btn" href="https://wa.me/201019641967?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Square%2064%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85%20%D9%88%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%B3%D8%A7%D8%B9%D8%AF%D9%88%D9%86%D9%8A%20%D9%81%D9%8A%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%A8%D8%AA%D8%A7%D8%B9%D9%8A." target="_blank" rel="noopener noreferrer" onclick="playClick()">WhatsApp 02</a>
+    </div>
+
+    <p class="font-en" style="font-size:0.88rem; opacity:.65;">© Square 64 Marketing Agency. All rights reserved.</p>
+  </footer>
+
+  <button class="wa-float" onclick="playClick(); openWaModal()" aria-label="WhatsApp Contact">💬</button>
+
+  <div class="modal-backdrop" id="waModal" onclick="if(event.target===this) closeWaModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeWaModal()">×</button>
+      <h3 class="font-en" style="font-size:1.5rem; margin-bottom:8px;">Let's Talk on WhatsApp</h3>
+      <p style="font-size:0.98rem; color:var(--sand); margin-bottom:18px;">اختار الرقم اللي تحب تتواصل معانا عليه مباشرة:</p>
+      <a class="wa-option" target="_blank" rel="noopener noreferrer" onclick="playClick()"
+         href="https://wa.me/201116670602?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Square%2064%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85%20%D9%88%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%B3%D8%A7%D8%B9%D8%AF%D9%88%D9%86%D9%8A%20%D9%81%D9%8A%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%A8%D8%AA%D8%A7%D8%B9%D9%8A.">
+        <span>01116670602</span><span>↗</span>
+      </a>
+      <a class="wa-option" target="_blank" rel="noopener noreferrer" onclick="playClick()"
+         href="https://wa.me/201019641967?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Square%2064%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85%20%D9%88%D8%A5%D8%B2%D8%A7%D9%8A%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%B3%D8%A7%D8%B9%D8%AF%D9%88%D9%86%D9%8A%20%D9%81%D9%8A%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%A8%D8%AA%D8%A7%D8%B9%D9%8A.">
+        <span>01019641967</span><span>↗</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    let soundOn = localStorage.getItem('sq64_sound') !== 'off';
+    const soundBtn = document.getElementById('soundToggle');
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      localStorage.setItem('sq64_sound', soundOn ? 'on' : 'off');
+      soundBtn.textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) playClick();
+    }
+
+    function playClick() {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(190, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 0.11);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.12);
+      } catch (e) {}
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('progress-bar').style.width = (scrolled / docHeight * 100) + '%';
+      const knight = document.getElementById('heroKnight');
+      if (knight && scrolled < 800) {
+        knight.style.transform = `translate(${scrolled * 0.04}px, ${-scrolled * 0.05}px)`;
+      }
+    });
+
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+    function closeMenu() { document.getElementById('navLinks').classList.remove('open'); }
+    function openWaModal() { document.getElementById('waModal').classList.add('open'); }
+    function closeWaModal() { document.getElementById('waModal').classList.remove('open'); }
+  </script>
+
+  <script>
+  (function () {
+    try {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var root = document.documentElement;
+      if (reduce) { return; }
+      root.classList.add('chess-on');
+
+      var layer = document.createElement('div');
+      layer.id = 'chessLayer';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+
+      var sections = [].slice.call(document.querySelectorAll('section'));
+
+      sections.forEach(function (s) {
+        var deco = document.createElement('div');
+        deco.className = 'sec-chess';
+        deco.setAttribute('aria-hidden', 'true');
+        for (var i = 0; i < 4; i++) { deco.appendChild(document.createElement('i')); }
+        s.appendChild(deco);
+      });
+
+      var riseTargets = [];
+      sections.forEach(function (s) {
+        var blocks = s.querySelectorAll('.container > *, .metric-card, .insight-card, .csr-card, .service-card, .stat-box, .case-box, .gallery-grid > *');
+        [].slice.call(blocks).forEach(function (el, i) {
+          if (el.classList.contains('sec-chess')) { return; }
+          el.setAttribute('data-rise', '');
+          el.style.transitionDelay = Math.min(i * 55, 330) + 'ms';
+          riseTargets.push(el);
+        });
+      });
+
+      var svgNS = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(svgNS, 'svg');
+      svg.id = 'movePath';
+      var trail = document.createElementNS(svgNS, 'path');
+      trail.setAttribute('class', 'trail');
+      var run = document.createElementNS(svgNS, 'path');
+      run.setAttribute('class', 'run');
+      svg.appendChild(trail);
+      svg.appendChild(run);
+      layer.appendChild(svg);
+
+      var knight = document.createElement('div');
+      knight.id = 'pageKnight';
+      knight.textContent = '\u265E';
+      layer.appendChild(knight);
+
+      var W = 0, docH = 0, vh = 0, STEP = 430, len = 0, nodes = [];
+
+      function laneSet() {
+        var mobile = W < 640;
+        return mobile ? { a: W - 20, b: W - 44 } : { a: W - 24, b: W - 58 };
+      }
+
+      function measure() {
+        vh = window.innerHeight;
+        W = document.documentElement.clientWidth;
+        docH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+        layer.style.height = docH + 'px';
+        STEP = W < 640 ? 520 : 430;
+        var lanes = laneSet();
+        var n = Math.max(2, Math.ceil(docH / STEP) + 1);
+        nodes.forEach(function (n2) { n2.el.parentNode && n2.el.parentNode.removeChild(n2.el); });
+        nodes = [];
+        var d = 'M ' + lanes.a + ' 0';
+        var x = lanes.a;
+        for (var k = 1; k <= n; k++) {
+          var y = Math.min(k * STEP, docH - 4);
+          var nx = (k % 2) ? lanes.b : lanes.a;
+          d += ' L ' + x + ' ' + y + ' L ' + nx + ' ' + y;
+          var el = document.createElement('div');
+          el.className = 'sq-node';
+          el.style.left = (nx - 15) + 'px';
+          el.style.top = (y - 15) + 'px';
+          layer.appendChild(el);
+          nodes.push({ el: el, y: y });
+          x = nx;
+        }
+        trail.setAttribute('d', d);
+        run.setAttribute('d', d);
+        svg.setAttribute('width', W);
+        svg.setAttribute('height', docH);
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + docH);
+        try {
+          len = run.getTotalLength();
+          run.style.strokeDasharray = len;
+          run.style.strokeDashoffset = len;
+        } catch (e) { len = 0; }
+      }
+
+      var ticking = false;
+      function frame() {
+        ticking = false;
+        var sy = window.scrollY || window.pageYOffset || 0;
+        var max = Math.max(1, docH - vh);
+        var prog = Math.min(1, Math.max(0, sy / max));
+        var yK = prog * Math.max(1, docH - 80);
+        var k = Math.floor(yK / STEP);
+        var t = (yK - k * STEP) / STEP;
+        var lanes = laneSet();
+        var xa = (k % 2) ? lanes.b : lanes.a;
+        var xb = ((k + 1) % 2) ? lanes.b : lanes.a;
+        var e = 0;
+        if (t > 0.55) { var u = (t - 0.55) / 0.45; e = u * u * (3 - 2 * u); }
+        var x = xa + (xb - xa) * e;
+        var lift = Math.sin(Math.PI * t) * 14;
+        knight.style.transform = 'translate3d(' + (x - 20) + 'px,' + (yK - 20 - lift) + 'px,0) rotate(' + ((t - 0.5) * 9) + 'deg)';
+        for (var i = 0; i < nodes.length; i++) {
+          var nd = nodes[i];
+          if (Math.abs(nd.y - yK) < 110) { nd.el.classList.add('lit'); } else { nd.el.classList.remove('lit'); }
+        }
+        if (len) { run.style.strokeDashoffset = len * (1 - prog); }
+      }
+
+      function onScroll() {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(frame); }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', function () { measure(); frame(); });
+      window.addEventListener('load', function () { measure(); frame(); });
+
+      if ('IntersectionObserver' in window) {
+        var so = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('in'); so.unobserve(en.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        sections.forEach(function (s) { so.observe(s); });
+      } else {
+        sections.forEach(function (s) { s.classList.add('in'); });
+      }
+
+      function countUp(el) {
+        var raw = (el.textContent || '').trim();
+        var m = raw.match(/^([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+        if (!m) { return; }
+        var numStr = m[1], suffix = m[2];
+        var withComma = numStr.indexOf(',') > -1;
+        var decimals = (numStr.split('.')[1] || '').length;
+        var target = parseFloat(numStr.replace(/,/g, ''));
+        if (!isFinite(target) || target === 0) { return; }
+        var start = null, dur = 1250;
+        function fmt(v) {
+          var s = v.toFixed(decimals);
+          if (withComma) {
+            var p = s.split('.');
+            p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            s = p.join('.');
+          }
+          return s + suffix;
+        }
+        function tick(now) {
+          if (start === null) { start = now; }
+          var t = Math.min(1, (now - start) / dur);
+          var e = 1 - Math.pow(1 - t, 3);
+          el.textContent = fmt(target * e);
+          if (t < 1) { window.requestAnimationFrame(tick); } else { el.textContent = raw; }
+        }
+        window.requestAnimationFrame(tick);
+      }
+
+      var counters = [].slice.call(document.querySelectorAll('.metric-card .after, .insight-card .big'));
+      if ('IntersectionObserver' in window && counters.length) {
+        var co = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { countUp(en.target); co.unobserve(en.target); }
+          });
+        }, { threshold: 0.5 });
+        counters.forEach(function (c) { co.observe(c); });
+      }
+
+      measure();
+      frame();
+      window.__chessMotion = { measure: measure, frame: frame, count: counters.length, rise: riseTargets.length };
+    } catch (err) {
+      document.documentElement.classList.remove('chess-on');
+    }
+  })();
+  </script>
+</body>
+</html>
